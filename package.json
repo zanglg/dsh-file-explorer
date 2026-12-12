@@ -1,0 +1,43 @@
+{
+  "name": "dsh-file-explorer",
+  "version": "0.1.0",
+  "description": "Workspace file actions and a floating conversation layout for DeepSeek Harness Web",
+  "type": "module",
+  "license": "MIT",
+  "main": "index.js",
+  "bin": {
+    "dsh-files": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node cli.js",
+    "build": "node build.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.2.2-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-api-workspace-files",
+        "@deepseek-ai/dsh-api-workspace-controller"
+      ]
+    }
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "lucide-react": "^0.468.0",
+    "prettier": "3.6.2"
+  }
+}

@@ -290,11 +290,10 @@ var PanelRightClose = createLucideIcon("PanelRightClose", [
   ["path", { d: "m8 9 3 3-3 3", key: "12hl5m" }]
 ]);
 
-// node_modules/lucide-react/dist/esm/icons/panel-right-open.js
-var PanelRightOpen = createLucideIcon("PanelRightOpen", [
+// node_modules/lucide-react/dist/esm/icons/panel-right.js
+var PanelRight = createLucideIcon("PanelRight", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
-  ["path", { d: "M15 3v18", key: "14nvp0" }],
-  ["path", { d: "m10 15-3-3 3-3", key: "1pgupc" }]
+  ["path", { d: "M15 3v18", key: "14nvp0" }]
 ]);
 
 // node_modules/lucide-react/dist/esm/icons/pencil.js
@@ -691,6 +690,53 @@ function Escape({ active, dismiss }) {
   }, [active, dismiss]);
   return null;
 }
+function HeaderControls({ ctx, opened, toggle, session }) {
+  const [corner, setCorner] = (0, import_react3.useState)(null);
+  (0, import_react3.useLayoutEffect)(() => {
+    const selector = "[data-conversation-header-corner]";
+    let host;
+    const sync = () => {
+      if (host?.isConnected && !host.closest("[hidden]")) return;
+      host = Array.from(document.querySelectorAll(selector)).find(
+        (node) => !node.closest("[hidden]")
+      );
+      setCorner(host);
+    };
+    const observer = new MutationObserver(sync);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributeFilter: ["hidden"]
+    });
+    sync();
+    return () => observer.disconnect();
+  }, [session]);
+  if (!corner) return null;
+  return (0, import_react_dom.createPortal)(
+    /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, session && /* @__PURE__ */ import_react3.default.createElement(
+      Button,
+      {
+        className: "df-toggle df-native-close",
+        icon: PanelRight,
+        label: tr("\u6536\u8D77\u9884\u89C8\u4E0E\u5DE5\u5177\u680F", "Collapse preview and tools"),
+        "aria-pressed": "true",
+        onClick: () => ctx.sidebarRight.toggleExpanded()
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      Button,
+      {
+        className: "df-toggle df-tree-toggle",
+        icon: FolderTree,
+        label: opened ? tr("\u6536\u8D77\u6587\u4EF6\u6811", "Collapse explorer") : tr("\u6253\u5F00\u6587\u4EF6\u6811", "Open explorer"),
+        "aria-pressed": opened,
+        "aria-controls": "df-explorer",
+        "aria-keyshortcuts": "Control+Shift+E Meta+Shift+E",
+        onClick: toggle
+      }
+    )),
+    corner
+  );
+}
 function Panel({ ctx, useSessions }) {
   const current = ctx.uiSession.adapter.current;
   const session = (0, import_react3.useSyncExternalStore)(
@@ -731,16 +777,16 @@ function Panel({ ctx, useSessions }) {
     window.addEventListener("keydown", toggle, true);
     return () => window.removeEventListener("keydown", toggle, true);
   }, []);
-  return (0, import_react_dom.createPortal)(
-    /* @__PURE__ */ import_react3.default.createElement("aside", { className: "df-panel", "data-open": opened }, !opened && /* @__PURE__ */ import_react3.default.createElement(
-      Button,
-      {
-        className: "df-reveal",
-        icon: PanelRightOpen,
-        label: tr("\u6253\u5F00\u6587\u4EF6\u6811", "Open explorer"),
-        onClick: () => setOpen(true)
-      }
-    ), opened && /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, /* @__PURE__ */ import_react3.default.createElement(
+  return /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, /* @__PURE__ */ import_react3.default.createElement(
+    HeaderControls,
+    {
+      ctx,
+      session,
+      opened,
+      toggle: () => setOpen((v) => !v)
+    }
+  ), (0, import_react_dom.createPortal)(
+    /* @__PURE__ */ import_react3.default.createElement("aside", { id: "df-explorer", className: "df-panel", "data-open": opened }, opened && /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, /* @__PURE__ */ import_react3.default.createElement(
       "div",
       {
         className: "df-grip",
@@ -777,7 +823,7 @@ function Panel({ ctx, useSessions }) {
       }
     )),
     document.body
-  );
+  ));
 }
 function apply(ctx) {
   ctx.effect(
@@ -815,7 +861,7 @@ lucide-react/dist/esm/icons/folder.js:
 lucide-react/dist/esm/icons/image.js:
 lucide-react/dist/esm/icons/link-2.js:
 lucide-react/dist/esm/icons/panel-right-close.js:
-lucide-react/dist/esm/icons/panel-right-open.js:
+lucide-react/dist/esm/icons/panel-right.js:
 lucide-react/dist/esm/icons/pencil.js:
 lucide-react/dist/esm/icons/refresh-cw.js:
 lucide-react/dist/esm/icons/scissors.js:

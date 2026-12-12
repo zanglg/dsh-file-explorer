@@ -6,7 +6,7 @@ import React, {
 } from 'react'
 import { createPortal } from 'react-dom'
 import {
-  PanelRightOpen,
+  PanelRight,
   PanelRightClose,
   FolderTree,
   Folder,
@@ -467,6 +467,59 @@ function Escape({ active, dismiss }) {
   return null
 }
 
+// The native corner is a single-owner slot. Keep its opener in place and
+// render beside it, following the header when dsh replaces a session.
+function HeaderControls({ ctx, opened, toggle, session }) {
+  const [corner, setCorner] = useState(null)
+  useLayoutEffect(() => {
+    const selector = '[data-conversation-header-corner]'
+    let host
+    const sync = () => {
+      if (host?.isConnected && !host.closest('[hidden]')) return
+      host = Array.from(document.querySelectorAll(selector)).find(
+        (node) => !node.closest('[hidden]'),
+      )
+      setCorner(host)
+    }
+    const observer = new MutationObserver(sync)
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributeFilter: ['hidden'],
+    })
+    sync()
+    return () => observer.disconnect()
+  }, [session])
+  if (!corner) return null
+  return createPortal(
+    <>
+      {session && (
+        <Button
+          className="df-toggle df-native-close"
+          icon={PanelRight}
+          label={tr('收起预览与工具栏', 'Collapse preview and tools')}
+          aria-pressed="true"
+          onClick={() => ctx.sidebarRight.toggleExpanded()}
+        />
+      )}
+      <Button
+        className="df-toggle df-tree-toggle"
+        icon={FolderTree}
+        label={
+          opened
+            ? tr('收起文件树', 'Collapse explorer')
+            : tr('打开文件树', 'Open explorer')
+        }
+        aria-pressed={opened}
+        aria-controls="df-explorer"
+        aria-keyshortcuts="Control+Shift+E Meta+Shift+E"
+        onClick={toggle}
+      />
+    </>,
+    corner,
+  )
+}
+
 function Panel({ ctx, useSessions }) {
   const current = ctx.uiSession.adapter.current
   const session = useSyncExternalStore(
@@ -509,53 +562,55 @@ function Panel({ ctx, useSessions }) {
     window.addEventListener('keydown', toggle, true)
     return () => window.removeEventListener('keydown', toggle, true)
   }, [])
-  return createPortal(
-    <aside className="df-panel" data-open={opened}>
-      {!opened && (
-        <Button
-          className="df-reveal"
-          icon={PanelRightOpen}
-          label={tr('打开文件树', 'Open explorer')}
-          onClick={() => setOpen(true)}
-        />
-      )}
-      {opened && (
-        <>
-          <div
-            className="df-grip"
-            role="separator"
-            aria-orientation="vertical"
-            tabIndex={0}
-            aria-valuemin={210}
-            aria-valuemax={460}
-            aria-valuenow={width}
-            onKeyDown={(e) => {
-              if (['ArrowLeft', 'ArrowRight'].includes(e.key))
-                resize(clamp(width + (e.key === 'ArrowLeft' ? 10 : -10)))
-            }}
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId)
-              dragging(true)
-            }}
-            onPointerMove={(e) => {
-              if (e.currentTarget.hasPointerCapture(e.pointerId))
-                resize(clamp(innerWidth - e.clientX))
-            }}
-            onLostPointerCapture={() => dragging(false)}
-            onDoubleClick={() => resize(280)}
-          />
-        </>
-      )}
-      <Tree
-        opened={opened}
-        key={session + ':' + root}
+  return (
+    <>
+      <HeaderControls
         ctx={ctx}
         session={session}
-        root={root}
-        close={() => setOpen(false)}
+        opened={opened}
+        toggle={() => setOpen((v) => !v)}
       />
-    </aside>,
-    document.body,
+      {createPortal(
+        <aside id="df-explorer" className="df-panel" data-open={opened}>
+          {opened && (
+            <>
+              <div
+                className="df-grip"
+                role="separator"
+                aria-orientation="vertical"
+                tabIndex={0}
+                aria-valuemin={210}
+                aria-valuemax={460}
+                aria-valuenow={width}
+                onKeyDown={(e) => {
+                  if (['ArrowLeft', 'ArrowRight'].includes(e.key))
+                    resize(clamp(width + (e.key === 'ArrowLeft' ? 10 : -10)))
+                }}
+                onPointerDown={(e) => {
+                  e.currentTarget.setPointerCapture(e.pointerId)
+                  dragging(true)
+                }}
+                onPointerMove={(e) => {
+                  if (e.currentTarget.hasPointerCapture(e.pointerId))
+                    resize(clamp(innerWidth - e.clientX))
+                }}
+                onLostPointerCapture={() => dragging(false)}
+                onDoubleClick={() => resize(280)}
+              />
+            </>
+          )}
+          <Tree
+            opened={opened}
+            key={session + ':' + root}
+            ctx={ctx}
+            session={session}
+            root={root}
+            close={() => setOpen(false)}
+          />
+        </aside>,
+        document.body,
+      )}
+    </>
   )
 }
 export function apply(ctx) {

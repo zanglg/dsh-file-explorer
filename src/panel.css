@@ -143,14 +143,42 @@ html[data-df-drag] div:has(> [data-rightbar-col]):has(> [data-shell-overlay]) {
 .df-panel [role='alert'] {
   color: #dd5151;
 }
-.df-panel .df-reveal {
-  position: fixed;
-  right: 0;
-  top: 50%;
-  padding: 9px 5px;
-  border-radius: 8px 0 0 8px;
-  background: var(--paper);
-  box-shadow: 0 1px 8px #0002;
+/* dsh unmounts its native expand button when the dock opens. */
+[data-conversation-header-corner]:has(.df-toggle) {
+  gap: 4px;
+}
+[data-conversation-header-corner]:has(
+    [data-sidebar-right-expand]:not(:disabled)
+  )
+  .df-native-close,
+[data-conversation-header-corner]:has(.df-toggle)
+  [data-sidebar-right-expand]:disabled {
+  display: none;
+}
+.df-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  color: var(--dsw-alias-label-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+.df-tree-toggle {
+  order: 1;
+}
+.df-toggle:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+.df-toggle[aria-pressed='true'] {
+  color: var(--dsw-alias-state-business-primary, #306bfa);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.df-toggle:focus-visible {
+  outline: 2px solid currentColor;
 }
 .df-grip {
   position: absolute;
@@ -239,6 +267,6 @@ html[data-df-drag] .df-grip {
     transition: none;
   }
 }
-.df-panel[data-open='false'] > :not(.df-reveal) {
+.df-panel[data-open='false'] {
   display: none;
 }

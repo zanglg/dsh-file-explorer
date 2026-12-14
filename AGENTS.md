@@ -1,0 +1,11 @@
+# Working agreements
+
+- Write repository content in English unless the owner explicitly requests another language. This includes code comments, specs, branch names, commits, issues, pull requests and releases.
+- Read [the feature index](specs/README.md) and the applicable record before changes. Resolve explicit scope first, then Current feature. Keep prototype as read-only evidence. Never merge its unrelated history.
+- Bootstrap, repository configuration, documentation, CI and routine maintenance need no standalone feature spec when product behavior stays unchanged. For fixes restoring agreed behavior cite the existing requirement. Specify new or changed product behavior.
+- Keep draft specs, research and temporary commits on the feature branch. Only specs explicitly accepted by the owner may enter main. Mark material revisions as draft until accepted again. Spec acceptance and permission to merge are separate decisions. For spec-only delivery, identify the remaining implementation work.
+- Use EngFlow Specify to record observable requirements and acceptance before implementation. For a new feature allocate the next unused number above all retained IDs across main and active branches and update the index. Preserve existing IDs. Distinguish proposals from owner decisions. Obtain adoption before implementing proposed behavior.
+- Use EngFlow Design and Plan for material design and execution decisions. Keep records in the same feature directory. Use Implement for delivery and Converge to check evidence against acceptance. Record actual results and gaps. Never claim a missing review or invent approval.
+- Start a dedicated branch from current origin/main for each change. Follow [CONTRIBUTING.md](CONTRIBUTING.md). Preserve unrelated work. Never push directly to main or force-update either long-lived branch.
+- Run the repository checks, relevant tests and affected acceptance scenarios. Link applicable specifications and verification evidence in the PR. Wait for explicit owner confirmation covering the final changes before squash merging. A green build, prior approval of a spec or silence grants no merge authority. Ask again after substantive changes. Never enable automatic merging.
+- Apply routine setup and verification autonomously within the request. Preserve visibility and licensing. Never publish a version without authorization.

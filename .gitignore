@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+.dsh-explorer-trash/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+__pycache__/

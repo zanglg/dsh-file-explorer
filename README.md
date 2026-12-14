@@ -8,7 +8,7 @@
 
 ## 本地启动
 
-使用 Node.js 24 和 npm。首次运行需要下载依赖。项目锁定在 `@deepseek-ai/dsh@0.2.2-rc.5`，已在 Linux、Node.js 24.24.0 和 Chromium 中验证。请在可信的本地工作区使用。
+使用 Node.js 24.22.3 及以上的 24.x，或 26.13.1 及以上版本，并安装 npm。首次运行需要下载依赖。项目锁定在 `@deepseek-ai/dsh@0.3.0-rc.1`，已在 Linux、Node.js 24.22.3 和 Chromium 中验证。请在可信的本地工作区使用。
 
 ```sh
 git clone https://github.com/zanglg/dsh-file-explorer.git
@@ -17,7 +17,7 @@ npm ci
 npm start
 ```
 
-在 dsh 中选择工作区。无需模型密钥即可浏览文件。若已有 dsh 占用默认端口，可先退出该进程，或用独立的 DSH_HOME 和 `npm start -- --port 3180` 测试。启动器通过临时 `--patch` 加载插件，沿用当前用户的 dsh 配置和会话。普通 `dsh web` 不会自动加载此插件。
+在 dsh 中选择工作区。浏览文件无需模型密钥。首次启动若出现登录引导，可选择“添加 API Key”，再选“稍后配置”进入工作区。若已有 dsh 占用默认端口，可先退出该进程，或用独立的 DSH_HOME 和 `npm start -- --port 3180` 测试。启动器通过临时 `--patch` 加载插件，沿用当前用户的 dsh 配置和会话。普通 `dsh web` 不会自动加载此插件。
 
 ## 使用
 

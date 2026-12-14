@@ -14,10 +14,10 @@
     "build": "node build.js"
   },
   "engines": {
-    "node": ">=24"
+    "node": "^24.22.3 || >=26.13.1"
   },
   "dependencies": {
-    "@deepseek-ai/dsh": "0.2.2-rc.5"
+    "@deepseek-ai/dsh": "0.3.0-rc.1"
   },
   "exports": {
     ".": "./index.js",
